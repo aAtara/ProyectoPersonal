@@ -1,0 +1,663 @@
+@page "/login"
+@using ProyectoPersonal.shared
+@layout EmptyLayout
+<PageTitle>Login — Proyecto 2</PageTitle>
+
+<div class="lp-root">
+
+    <!-- Orbs de fondo -->
+    <div class="lp-orb lp-orb-1"></div>
+    <div class="lp-orb lp-orb-2"></div>
+    <div class="lp-orb lp-orb-3"></div>
+
+    <!-- Grid decorativo -->
+    <div class="lp-grid"></div>
+
+    <div class="lp-layout">
+
+        <!-- ══ PANEL IZQUIERDO ══════════════════════════════ -->
+        <div class="lp-left">
+            <div class="lp-brand">
+                <div class="lp-brand-icon">RA</div>
+                <span class="lp-brand-name">PROYECTO PERSONAL</span>
+            </div>
+
+            <div class="lp-hero">
+                <div class="lp-badge">
+                    <span class="lp-badge-dot"></span>
+                    Plataforma Prendidota
+                </div>
+
+                <h1 class="lp-headline">
+                    Tu espacio<br />
+                    de <span class="lp-gradient-text">trabajo</span><br />
+                    Maquina Fiera
+                </h1>
+
+                <p class="lp-sub">
+                    Este es un proyecto para la clase de Cesar aca bien pasado de lanza
+                </p>
+            </div>
+        </div>
+
+        <!-- ══ PANEL DERECHO — CARD ═════════════════════════ -->
+        <div class="lp-right">
+            <div class="lp-card">
+
+                <!-- Header -->
+                <div class="lp-card-header">
+                    <div class="lp-card-icon">RA</div>
+                    <h2 class="lp-card-title">Bienvenido 👋</h2>
+                    <p class="lp-card-sub">
+                        ¿No tienes cuenta?
+                        <a href="#" class="lp-link">Regístrate aquí</a>
+                    </p>
+                </div>
+
+                <!-- Formulario -->
+                <form class="lp-form">
+                    <div class="lp-field">
+                        <label class="lp-label">Correo electrónico</label>
+                        <div class="lp-input-wrap">
+                            <svg class="lp-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="2" y="4" width="20" height="16" rx="3" />
+                                <path d="M2 7l10 7 10-7" />
+                            </svg>
+                            <input class="lp-input" type="email" placeholder="tucorreo@ejemplo.com" />
+                        </div>
+                    </div>
+
+                    <div class="lp-field">
+                        <div class="lp-label-row">
+                            <label class="lp-label">Contraseña</label>
+                            <a href="#" class="lp-forgot">¿Olvidaste tu contraseña?</a>
+                        </div>
+                        <div class="lp-input-wrap">
+                            <svg class="lp-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="5" y="11" width="14" height="10" rx="2" />
+                                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                                <circle cx="12" cy="16" r="1.5" fill="currentColor" />
+                            </svg>
+                            <input class="lp-input" type="password" placeholder="••••••••••" />
+                        </div>
+                    </div>
+
+                    <div class="lp-row-check">
+                        <label class="lp-check-label">
+                            <input type="checkbox" class="lp-check" id="rememberMe" />
+                            <span class="lp-check-box">
+                                <svg viewBox="0 0 12 12" fill="none">
+                                    <path d="M2 6l3 3 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+                            Recordarme
+                        </label>
+                    </div>
+
+                    <button type="submit" class="lp-btn-submit">
+                        <span>Iniciar sesión</span>
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 10h12M11 5l5 5-5 5" />
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Divider -->
+                <div class="lp-divider">
+                    <span>o continúa con</span>
+                </div>
+
+                <p class="lp-footer-note">
+                    🔒 Prohibido Therians
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    /* ── RESET GLOBAL BLAZOR ────────────────────────────── */
+    html, body, #app {
+        margin: 0 !important;
+        padding: 0 !important;
+        height: 100% !important;
+        overflow: hidden !important;
+    }
+
+    /* ── TOKENS ─────────────────────────────────────────── */
+    .lp-root {
+        --lp-bg: #0a0a0f;
+        --lp-surface: #111118;
+        --lp-elevated: rgba(22,22,36,0.85);
+        --lp-a1: #7c5cfc;
+        --lp-a2: #00e5c3;
+        --lp-a3: #ff4d6d;
+        --lp-t1: #f0eeff;
+        --lp-t2: #9b97b4;
+        --lp-t3: #4e4a6a;
+        --lp-border: rgba(124,92,252,0.18);
+        --lp-border-h: rgba(124,92,252,0.55);
+        --lp-r-sm: 10px;
+        --lp-r-md: 18px;
+        --lp-r-lg: 28px;
+        --lp-glow: 0 0 60px rgba(124,92,252,0.28), 0 0 120px rgba(124,92,252,0.1);
+        --lp-card-sh: 0 16px 64px rgba(0,0,0,0.65);
+        font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    }
+
+    /* ── ROOT / LAYOUT ──────────────────────────────────── */
+    .lp-root {
+        position: fixed;
+        inset: 0;
+        background: var(--lp-bg);
+        overflow-x: hidden;
+        overflow-y: auto;
+        display: flex;
+        align-items: stretch;
+    }
+
+    .lp-layout {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        min-height: 100vh;
+        align-items: stretch;
+    }
+
+    /* ── BACKGROUND EFFECTS ─────────────────────────────── */
+    .lp-orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(90px);
+        pointer-events: none;
+        z-index: 0;
+        animation: lp-float 9s ease-in-out infinite;
+    }
+
+    .lp-orb-1 {
+        width: 500px;
+        height: 500px;
+        background: rgba(124,92,252,0.14);
+        top: -150px;
+        left: -150px;
+        animation-delay: 0s;
+    }
+
+    .lp-orb-2 {
+        width: 420px;
+        height: 420px;
+        background: rgba(0,229,195,0.09);
+        bottom: -120px;
+        right: -100px;
+        animation-delay: -3.5s;
+    }
+
+    .lp-orb-3 {
+        width: 300px;
+        height: 300px;
+        background: rgba(255,77,109,0.07);
+        top: 45%;
+        right: 25%;
+        animation-delay: -6s;
+    }
+
+    @@keyframes lp-float {
+        0%, 100% {
+            transform: translateY(0) scale(1);
+        }
+
+        50% {
+            transform: translateY(-28px) scale(1.04);
+        }
+    }
+
+    .lp-grid {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background-image: linear-gradient(rgba(124,92,252,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(124,92,252,0.045) 1px, transparent 1px);
+        background-size: 48px 48px;
+    }
+
+    /* ── LEFT PANEL ─────────────────────────────────────── */
+    .lp-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 56px 72px;
+        border-right: 1px solid var(--lp-border);
+        background: linear-gradient(145deg, rgba(124,92,252,0.07), transparent 60%);
+        position: relative;
+    }
+
+    .lp-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .lp-brand-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, var(--lp-a1), var(--lp-a2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Syne', sans-serif;
+        font-weight: 800;
+        font-size: 0.95rem;
+        color: #fff;
+        box-shadow: 0 8px 22px rgba(124,92,252,0.45);
+    }
+
+    .lp-brand-name {
+        font-family: 'Syne', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.12em;
+        color: var(--lp-t1);
+    }
+
+    .lp-hero {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .lp-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 100px;
+        background: rgba(124,92,252,0.1);
+        border: 1px solid rgba(124,92,252,0.25);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--lp-a1);
+        width: fit-content;
+        margin-bottom: 28px;
+    }
+
+    .lp-badge-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--lp-a2);
+        animation: lp-blink 2s ease-in-out infinite;
+    }
+
+    @@keyframes lp-blink {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.25;
+        }
+    }
+
+    .lp-headline {
+        font-family: 'Syne', sans-serif;
+        font-weight: 800;
+        font-size: clamp(2.6rem, 3.8vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--lp-t1);
+        margin-bottom: 22px;
+    }
+
+    .lp-gradient-text {
+        background: linear-gradient(135deg, var(--lp-a1) 0%, var(--lp-a2) 65%, #fff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .lp-sub {
+        color: var(--lp-t2);
+        font-size: 1.05rem;
+        line-height: 1.75;
+        max-width: 380px;
+    }
+
+    /* ── RIGHT PANEL ────────────────────────────────────── */
+    .lp-right {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 48px;
+        min-height: 100vh;
+    }
+
+    /* ── CARD ───────────────────────────────────────────── */
+    .lp-card {
+        width: 100%;
+        max-width: 430px;
+        background: var(--lp-elevated);
+        border: 1px solid var(--lp-border);
+        border-radius: var(--lp-r-lg);
+        padding: 44px 40px;
+        backdrop-filter: blur(24px);
+        box-shadow: var(--lp-card-sh), var(--lp-glow);
+        animation: lp-card-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @@keyframes lp-card-in {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .lp-card-header {
+        margin-bottom: 36px;
+    }
+
+    .lp-card-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, var(--lp-a1), var(--lp-a2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Syne', sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: #fff;
+        box-shadow: 0 10px 28px rgba(124,92,252,0.45);
+        margin-bottom: 22px;
+    }
+
+    .lp-card-title {
+        font-family: 'Syne', sans-serif;
+        font-weight: 800;
+        font-size: 1.9rem;
+        letter-spacing: -0.025em;
+        color: var(--lp-t1);
+        margin-bottom: 8px;
+    }
+
+    .lp-card-sub {
+        font-size: 0.9rem;
+        color: var(--lp-t2);
+    }
+
+    /* ── FORM ───────────────────────────────────────────── */
+    .lp-form {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .lp-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .lp-label {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--lp-t2);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .lp-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .lp-input-wrap {
+        position: relative;
+    }
+
+    .lp-input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 17px;
+        height: 17px;
+        color: var(--lp-t3);
+        pointer-events: none;
+        transition: color 0.2s;
+    }
+
+    .lp-input {
+        width: 100%;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--lp-border);
+        border-radius: var(--lp-r-sm);
+        color: var(--lp-t1);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.95rem;
+        padding: 13px 14px 13px 42px;
+        outline: none;
+        box-sizing: border-box;
+        transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+        .lp-input::placeholder {
+            color: var(--lp-t3);
+        }
+
+        .lp-input:focus {
+            border-color: var(--lp-a1);
+            background: rgba(124,92,252,0.07);
+            box-shadow: 0 0 0 3px rgba(124,92,252,0.16);
+        }
+
+    .lp-input-wrap:focus-within .lp-input-icon {
+        color: var(--lp-a1);
+    }
+
+    /* ── CUSTOM CHECKBOX ─────────────────────────────────── */
+    .lp-row-check {
+        margin-bottom: 28px;
+    }
+
+    .lp-check-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.875rem;
+        color: var(--lp-t2);
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .lp-check {
+        display: none;
+    }
+
+    .lp-check-box {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        border: 1.5px solid var(--lp-border);
+        background: rgba(255,255,255,0.04);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.2s, border-color 0.2s;
+    }
+
+        .lp-check-box svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            transition: opacity 0.15s;
+        }
+
+    .lp-check:checked + .lp-check-box {
+        background: var(--lp-a1);
+        border-color: var(--lp-a1);
+    }
+
+        .lp-check:checked + .lp-check-box svg {
+            opacity: 1;
+        }
+
+    /* ── BUTTONS ─────────────────────────────────────────── */
+    .lp-btn-submit {
+        width: 100%;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: none;
+        border-radius: var(--lp-r-sm);
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--lp-a1) 0%, #9b7dff 100%);
+        color: #fff;
+        font-family: 'Syne', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 6px 24px rgba(124,92,252,0.45);
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-bottom: 24px;
+    }
+
+        .lp-btn-submit svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.2s;
+        }
+
+        .lp-btn-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+            transition: left 0.5s;
+        }
+
+        .lp-btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 36px rgba(124,92,252,0.6);
+        }
+
+            .lp-btn-submit:hover::before {
+                left: 100%;
+            }
+
+            .lp-btn-submit:hover svg {
+                transform: translateX(4px);
+            }
+
+        .lp-btn-submit:active {
+            transform: none;
+        }
+
+    /* ── DIVIDER ─────────────────────────────────────────── */
+    .lp-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        font-size: 0.75rem;
+        color: var(--lp-t3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+        .lp-divider::before, .lp-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--lp-border), transparent);
+        }
+
+    /* ── MISC ────────────────────────────────────────────── */
+    .lp-link {
+        color: var(--lp-a1);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+        .lp-link:hover {
+            color: var(--lp-a2);
+            text-decoration: underline;
+        }
+
+    .lp-forgot {
+        color: var(--lp-a1);
+        font-size: 0.82rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+        .lp-forgot:hover {
+            color: var(--lp-a2);
+        }
+
+    .lp-footer-note {
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--lp-t3);
+        letter-spacing: 0.02em;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @@media (max-width: 900px) {
+        .lp-layout {
+            grid-template-columns: 1fr;
+        }
+
+        .lp-left {
+            display: none;
+        }
+
+        .lp-right {
+            padding: 24px;
+            min-height: 100vh;
+        }
+
+        .lp-card {
+            padding: 36px 28px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .lp-right {
+            padding: 16px;
+        }
+
+        .lp-card {
+            padding: 28px 20px;
+            border-radius: var(--lp-r-md);
+        }
+
+        .lp-card-title {
+            font-size: 1.5rem;
+        }
+    }
+</style>
